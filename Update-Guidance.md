@@ -11,11 +11,13 @@ cd build
 make abc
 ```
 
-Then in your project, assuming you're using manually specified compile rules, you'll need to update paths to reach the headers for AbcSmc and the libraries produced during build. If your AbcSmc repository root directory is `$(ABC_DIR)`, then:
+Then in your project, assuming you're using manually specified compile rules, you'll need to update paths to reach the headers for AbcSmc and the libraries produced during build. If your AbcSmc repository root directory is `$(ABCDIR)`, then:
 
 ```
 INCLUDES := -I$(ABCDIR)/include -I$(ABCDIR)/lib -I$(ABCDIR)/lib/sqdb/include -I$(ABCDIR)/lib/CCRC32/include -I$(ABCDIR)/lib/PLS/include -I$(ABCDIR)/lib/PLS/lib/eigen -I$(ABCDIR)/lib/jsoncpp/include
 LIBS := -L$(ABCDIR)/build -L$(ABCDIR)/build/PLS -labc -lpls -ljsoncpp
 ```
 
-Additionally, you'll need to update `#include "AbcSmc.h"` to `#include <AbcSmc/AbcSmc.h>`
+Additionally, you'll need to update `#include "AbcSmc.h"` to `#include <AbcSmc/AbcSmc.h>`.
+
+In general, a simulator file should not require any dependency on `AbcSmc` headers, so if you're using the shared object approach to the simulator, there will be no effect there.
