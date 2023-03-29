@@ -17,7 +17,7 @@ Then in your project, assuming you're using manually specified compile rules, yo
 INCLUDES += -I$(ABCDIR)/include -I$(ABCDIR)/lib -I$(ABCDIR)/lib/sqdb/include
 INCLUDES += -I$(ABCDIR)/lib/CCRC32/include -I$(ABCDIR)/lib/PLS/include
 INCLUDES += -I$(ABCDIR)/lib/PLS/lib/eigen -I$(ABCDIR)/lib/jsoncpp/include
-LIBS := -L$(ABCDIR)/build -L$(ABCDIR)/build/PLS -labc -lpls -ljsoncpp
+LIBS := -L$(ABCDIR)/build -L$(ABCDIR)/build/PLS -labc -lpls -ljsoncpp -lm -lgsl -lgslcblas
 ```
 
 Additionally, you'll need to update `#include "AbcSmc.h"` to `#include <AbcSmc/AbcSmc.h>`.
